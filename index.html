@@ -172,8 +172,52 @@ dialog#sd::backdrop{background:#0007}
 
 .dr.one{grid-template-columns:1fr}
 
-.syt{color:var(--mt);font-size:12px;line-height:1.45;margin:6px 0}.syt a{color:var(--ac)}#syMsg{min-height:16px;color:var(--tx)}
-#syBn{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:99;background:var(--pn);border:1px solid var(--ac);border-radius:10px;padding:8px 12px;display:flex;gap:10px;align-items:center;box-shadow:0 6px 24px #000a}
+
+/* ===== идеи (несколько чистых графиков на монету) ===== */
+#shs{display:flex;align-items:center;gap:6px;padding:5px 10px;background:var(--pn);border-bottom:1px solid var(--ln);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;flex:none;min-height:38px}
+#shs::-webkit-scrollbar{display:none}
+#shs>*{flex:none}
+#shs .shc{font-size:12px;font-weight:600;color:var(--tx);padding:0 6px 0 2px;letter-spacing:.2px}
+#shs .shc small{color:var(--mt);font-weight:400}
+#shs .sh{display:flex;align-items:center;gap:4px;height:28px;padding:0 6px 0 13px;border-radius:14px;border:1px solid var(--ln);color:var(--mt);cursor:pointer;white-space:nowrap;user-select:none;-webkit-user-select:none;max-width:210px;transition:background .15s,color .15s}
+#shs .sh:hover{background:#ffffff0d;color:var(--tx)}
+#shs .sh.on{background:#ffffff1f;color:#fff;border-color:#ffffff33}
+#shs .sh .n{overflow:hidden;text-overflow:ellipsis;max-width:150px}
+#shs .sh .mm{width:22px;height:22px;padding:0;border:0;border-radius:11px;background:none;color:inherit;font-size:15px;line-height:1;display:none;align-items:center;justify-content:center}
+#shs .sh.on .mm{display:flex}#shs .sh .mm:hover{background:#ffffff22}
+#shs .sh:not(.on){padding-right:13px}
+#shs .sh input{width:120px;height:22px;border-radius:6px;padding:0 6px;background:var(--bg);color:var(--tx);border:1px solid var(--ac)}
+#shs .shadd{height:28px;width:28px;padding:0;border-radius:14px;border:1px dashed var(--ln);background:none;color:var(--mt);font-size:16px;display:flex;align-items:center;justify-content:center}
+#shs .shadd:hover{color:var(--tx);border-color:var(--mt);background:#ffffff0d}
+#shm{position:fixed;z-index:60;min-width:200px;background:#1b1b1b;border:1px solid #3a3a3a;border-radius:12px;padding:6px;box-shadow:0 10px 30px #000c}
+#shm button{display:flex;align-items:center;gap:10px;width:100%;height:36px;border:0;border-radius:8px;background:none;color:#ddd;padding:0 10px;text-align:left}
+#shm button:hover{background:#ffffff14}#shm button:disabled{opacity:.35;pointer-events:none}#shm button.dn{color:#ff6b75}
+/* ===== синхронизация ===== */
+#syB{display:flex;align-items:center;gap:7px}
+.sdot{width:8px;height:8px;border-radius:50%;background:#5d606b;flex:none}
+#syB.s-ok .sdot{background:#26a65b}#syB.s-sync .sdot{background:#2962ff;animation:sypulse .9s infinite}
+#syB.s-pend .sdot,#syB.s-offline .sdot{background:#f5b301}#syB.s-err .sdot{background:#e0414b}
+@keyframes sypulse{50%{opacity:.25}}
+dialog#syd{background:#131313;color:#cfcfcf;border:0;border-radius:14px;padding:18px;width:min(450px,94vw);box-shadow:0 12px 48px #000c;color-scheme:dark;font-size:14px;line-height:1.45}
+dialog#syd::backdrop{background:#0007}
+.syh{display:flex;align-items:center;margin-bottom:12px}.syh b{flex:1;font-size:19px;font-weight:600;color:#e8e8e8}
+.sycard{display:flex;gap:12px;align-items:center;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.sycard .big{width:12px;height:12px;border-radius:50%;background:#5d606b;flex:none}
+.sycard.s-ok .big{background:#26a65b;box-shadow:0 0 0 4px #26a65b33}.sycard.s-sync .big{background:#2962ff;animation:sypulse .9s infinite}
+.sycard.s-pend .big,.sycard.s-offline .big{background:#f5b301}.sycard.s-err .big{background:#e0414b}
+.sycard b{display:block;font-size:15px;color:#eee}.sycard span.i{font-size:12px;color:#8a8a8a}
+.syst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.syst div{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:10px;padding:8px;text-align:center}.syst b{display:block;font-size:18px;color:#fff}.syst span{font-size:11px;color:#8a8a8a}
+.syol{margin:0 0 10px;padding-left:20px;color:#a8a8a8;font-size:13px}.syol li{margin:3px 0}.syol a{color:#6b9bff}
+.syrow{display:flex;gap:8px;align-items:center;margin:8px 0}
+.syin{flex:1;height:38px;border:1px solid #333;border-radius:10px;background:#0e0e0e;color:#ddd;padding:0 12px;min-width:0}.syin:focus{outline:0;border-color:#5b8cff}
+.sybtn{height:38px;padding:0 16px;border-radius:10px;border:1px solid #3a3a3a;background:transparent;color:#ddd;white-space:nowrap}
+.sybtn:hover{background:#ffffff14}.sybtn.pri{background:#f1f1f1;color:#111;border-color:#f1f1f1;font-weight:500}.sybtn.pri:hover{background:#fff}.sybtn:disabled{opacity:.5}
+.sybtn.dng:hover{color:#ff6b75;border-color:#ff6b75;background:none}
+#syMsg{min-height:18px;color:#cfcfcf;font-size:13px;margin:4px 0}#syMsg.bad{color:#ff6b75}
+.syfoot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:12px;border-top:1px solid #2a2a2a}
+#syBn{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:99;background:#1b1b1b;border:1px solid #3a3a3a;border-radius:20px;padding:9px 16px;box-shadow:0 6px 24px #000a;transition:.25s}
+#syBn.show{opacity:1;transform:translate(-50%,0)}
 </style></head><body>
 <div class="bar" id="top">
  <div class="grp"><input id="sym" list="syms" autocomplete="off" spellcheck="false" title="Тикер"><datalist id="syms"></datalist><button id="star" class="ib" title="Добавить / убрать текущую пару из избранного">☆</button></div>
@@ -186,8 +230,9 @@ dialog#sd::backdrop{background:#0007}
  <span class="sep"></span>
  <div class="grp" id="rpG"><button id="rpB" title="Режим Replay">⏮ Replay</button><button id="rpP" class="ib">▶</button><button id="rpS" class="ib" title="Шаг на 1 свечу">⏭</button><select id="rpX" title="Скорость"><option>0.5</option><option selected>1</option><option>2</option><option>5</option><option>10</option></select><span class="m">x</span></div>
  <span id="sp"></span>
- <div class="grp"><button id="acB" title="Торговый счёт">Счёт</button><button id="syB" title="Синхронизация между устройствами">☁ Синхр.</button><button id="stb" title="Стиль графика и интерфейса">🎨 Стиль</button></div>
+ <div class="grp"><button id="acB" title="Торговый счёт">Счёт</button><button id="syB" title="Синхронизация между устройствами"><span class="sdot"></span><span>Синхр.</span></button><button id="stb" title="Стиль графика и интерфейса">🎨 Стиль</button></div>
 </div>
+<div id="shs"></div>
 <div id="body"><div id="tools"></div>
  <div id="cvw"><canvas id="cv"></canvas><div class="lg" id="lg1" style="top:6px"></div><div class="lg" id="lg2"></div>
   <div id="trd"><button id="bS" title="Открыть Short по рынку">Short</button><input id="qty" type="number" value="1000" min="1" title="Размер позиции, USDT"><button id="bL" title="Открыть Long по рынку">Long</button></div>
@@ -198,13 +243,20 @@ dialog#sd::backdrop{background:#0007}
 </div>
 <dialog id="sd"><div class="dhd"><span id="sdT"></span><button id="sdEd" class="dib" title="Переименовать" type="button"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2 2 0 013 3L8 19z"/><path d="M14.5 6.5l3 3"/></svg></button><span class="dsp"></span><button id="sdX" class="dib" title="Закрыть" type="button"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="dtabs" id="sdTabs"></div><div class="dbody" id="sdB"></div><div class="dft"><button id="sdTpl" class="dtp" data-pa="1" type="button">Шаблон <svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button><span class="dsp"></span><button id="sdCancel" class="dcn" type="button">Отмена</button><button id="sdOk" class="dok" type="button">Ок</button></div><div id="pop" hidden></div></dialog>
 <dialog id="cd"><div style="font-size:18px;font-weight:600;margin-bottom:8px">Стиль графика и интерфейса</div><div id="cdB"></div><div class="row" style="margin-top:12px"><button id="cdReset">По умолчанию</button><button id="cdOk" class="on">Закрыть</button></div></dialog>
-<dialog id="syd"><div style="font-size:18px;font-weight:600;margin-bottom:8px">Синхронизация устройств</div>
-<div class="syt" id="syInfo"></div>
-<div id="syOff"><div class="syt">Данные (рисунки, настройки, избранное, счёт) хранятся в вашем приватном GitHub Gist. Создайте токен только с правом <b>gist</b>: <a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Trader%20sync" target="_blank" rel="noopener">github.com/settings/tokens/new</a> (классический токен), вставьте его ниже. На остальных устройствах вставьте тот же токен.</div>
-<div class="row"><input id="syTok" type="password" placeholder="ghp_… токен" autocomplete="off" spellcheck="false" style="flex:1;width:auto"><button id="syGo" class="on">Подключить</button></div></div>
-<div id="syOn" hidden><div class="row"><button id="syNow" class="on">Синхронизировать сейчас</button><button id="syDis">Отключить</button></div></div>
-<div class="syt" id="syMsg"></div>
-<div class="row" style="margin-top:12px"><span><button id="syExp">Экспорт</button> <button id="syImp">Импорт</button></span><button id="syClose">Закрыть</button></div>
+<dialog id="syd">
+<div class="syh"><b>Синхронизация устройств</b><button id="syClose" class="dib" type="button" title="Закрыть"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<div class="sycard" id="syCard"><span class="big"></span><div><b id="syState"></b><span class="i" id="syInfo"></span></div></div>
+<div id="syOff">
+<ol class="syol"><li>Откройте <a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Trader%20sync" target="_blank" rel="noopener">создание токена GitHub</a> (классический, право <b>gist</b> уже отмечено).</li><li>Нажмите «Generate token» и скопируйте токен.</li><li>Вставьте его сюда. На остальных устройствах — тот же токен.</li></ol>
+<div class="syrow"><input id="syTok" class="syin" type="password" placeholder="ghp_… токен" autocomplete="off" spellcheck="false"><button id="syTokEye" class="sybtn" type="button" title="Показать / скрыть">👁</button></div>
+<div class="syrow"><button id="syGo" class="sybtn pri" type="button" style="flex:1">Подключить</button></div>
+</div>
+<div id="syOn" hidden>
+<div class="syst"><div><b id="syN1">0</b><span>монет</span></div><div><b id="syN2">0</b><span>идей</span></div><div><b id="syN3">0</b><span>рисунков</span></div></div>
+<div class="syrow"><button id="syNow" class="sybtn pri" type="button" style="flex:1">Синхронизировать сейчас</button><button id="syDis" class="sybtn dng" type="button">Отключить</button></div>
+</div>
+<div id="syMsg"></div>
+<div class="syfoot"><span><button id="syExp" class="sybtn" type="button">Экспорт</button> <button id="syImp" class="sybtn" type="button">Импорт</button></span></div>
 <input type="file" id="syFile" accept="application/json,.json" hidden></dialog>
 <dialog id="acd"><div id="acBody"></div><div class="row"><button id="acReset">Сбросить счёт</button><button id="acClose" class="on">Закрыть</button></div></dialog>
 <dialog id="dlg"><div style="font-size:18px;font-weight:600;margin-bottom:8px">MACDL_LB</div>
@@ -290,9 +342,57 @@ let hist=[],hi=-1;const hSnap=()=>JSON.stringify(D.filter(o=>!o.tmp));
 function hUpd(){const u=$("undoB"),r=$("redoB");if(u)u.disabled=hi<=0;if(r)r.disabled=hi>=hist.length-1}
 function hReset(){hist=[hSnap()];hi=0;hUpd()}
 function hPush(){const x=hSnap();if(x===hist[hi])return;hist=hist.slice(0,hi+1);hist.push(x);if(hist.length>200)hist.shift();hi=hist.length-1;hUpd()}
-function hGo(d){const j=hi+d;if(j<0||j>=hist.length||cur)return;hi=j;D=JSON.parse(hist[hi]);sel=null;store.set("draw:"+sym,D);hUpd();inv()}
+function hGo(d){const j=hi+d;if(j<0||j>=hist.length||cur)return;hi=j;D=JSON.parse(hist[hi]);sel=null;saveD();hUpd();inv()}
 const undo=()=>hGo(-1),redo=()=>hGo(1);
-const save=()=>{store.set("draw:"+sym,D.filter(o=>!o.tmp));hPush()},accSave=()=>store.set("acct",acct);
+const save=()=>{saveD();hPush()},accSave=()=>store.set("acct",acct);
+
+/* ---------- идеи: сколько угодно чистых графиков на одну монету ---------- */
+let curSheet="main",snapMap=new Map(),tomb=new Map();
+const stripU=o=>{const r={};for(const k in o)if(k!=="u")r[k]=o[k];return JSON.stringify(r)};
+const dkey=(s,id)=>"draw:"+s+((!id||id==="main")?"":"#"+id),dk=()=>dkey(sym,curSheet);
+const cmpSh=(a,b)=>((a.c||0)-(b.c||0))||String(a.id).localeCompare(String(b.id));
+function shRaw(s){s=s||sym;let a=store.get("sheets:"+s,[]);a=Array.isArray(a)?a.filter(x=>x&&x.id!=null):[];if(!a.some(x=>String(x.id)==="main"))a.unshift({id:"main",n:"Идея 1",c:0});return a}
+const shList=s=>{const v=shRaw(s).filter(x=>!x.del).sort(cmpSh);return v.length?v:[{id:"main",n:"Идея 1",c:0}]};
+function actOf(s){const id=(store.get("sact",{})||{})[s],l=shList(s);return l.some(x=>String(x.id)===String(id))?String(id):String(l[0].id)}
+function setAct(s,id){const m=store.get("sact",{})||{};m[s]=id;store.set("sact",m)}
+function shMut(fn,s){s=s||sym;const a=shRaw(s),bf=new Map(a.map(x=>[String(x.id),stripU(x)]));fn(a);const T=store.now();for(const x of a)if(bf.get(String(x.id))!==stripU(x))x.u=T;store.set("sheets:"+s,a)}
+function loadD(){const a=store.get(dk(),[]);snapMap=new Map();tomb=new Map();const live=[];
+ (Array.isArray(a)?a:[]).forEach((o,i)=>{if(!o||typeof o!=="object")return;if(o.id==null)o.id="L"+i;if(o.del){tomb.set(String(o.id),o.u||0);return}snapMap.set(String(o.id),stripU(o));live.push(o)});return live}
+function saveD(){const T=store.now(),seen=new Set(),live=D.filter(o=>!o.tmp);
+ for(const o of live){if(o.id==null||seen.has(String(o.id))){let n=Date.now();while(seen.has(String(n))||snapMap.has(String(n)))n++;o.id=n}
+  const id=String(o.id);seen.add(id);const s=stripU(o);if(snapMap.get(id)!==s){o.u=T;snapMap.set(id,s);tomb.delete(id)}}
+ for(const id of[...snapMap.keys()])if(!seen.has(id)){snapMap.delete(id);tomb.set(id,T)}
+ const lim=T-45*864e5;for(const[id,u]of[...tomb])if(u&&u<lim)tomb.delete(id);
+ store.set(dk(),live.concat([...tomb].map(([id,u])=>({id:isNaN(+id)?id:+id,del:1,u}))))}
+function switchSheet(id){id=String(id);if(id===curSheet)return;cur=null;try{saveD()}catch{}curSheet=id;setAct(sym,id);D=loadD();sel=null;lastSel=null;hReset();renderTabs();inv()}
+const newId=()=>"s"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+function shAdd(){const l=shList();let n=l.length+1;const names=new Set(l.map(x=>x.n));while(names.has("Идея "+n))n++;const id=newId();shMut(a=>a.push({id,n:"Идея "+n,c:store.now()}));switchSheet(id)}
+function shDup(){const l=shList(),me=l.find(x=>String(x.id)===curSheet)||l[0],id=newId(),T=store.now();let b=Date.now();
+ const cp=D.filter(o=>!o.tmp).map(o=>({...JSON.parse(JSON.stringify(o)),id:b++,u:T}));
+ store.set(dkey(sym,id),cp);shMut(a=>a.push({id,n:(me.n||"Идея")+" (копия)",c:T}));switchSheet(id)}
+function shClear(){if(!D.some(o=>!o.tmp))return;if(!confirm("Очистить все рисунки на этой идее?"))return;D=[];sel=null;save();inv()}
+function shDel(){const l=shList();if(l.length<2)return;const me=l.find(x=>String(x.id)===curSheet);if(!confirm("Удалить идею «"+(me&&me.n)+"» вместе с рисунками?"))return;
+ const i=l.findIndex(x=>String(x.id)===curSheet),nx=l[i+1]||l[i-1],old=curSheet;
+ shMut(a=>{const x=a.find(y=>String(y.id)===old);if(x)x.del=1});store.del(dkey(sym,old));
+ curSheet=String(nx.id);setAct(sym,curSheet);D=loadD();sel=null;lastSel=null;hReset();renderTabs();inv()}
+function shRename(id){const t=$("shs").querySelector('.sh[data-id="'+id+'"]');if(!t)return;const n=t.querySelector(".n"),old=n.textContent,inp=document.createElement("input");inp.value=old;inp.maxLength=40;n.replaceWith(inp);inp.focus();inp.select();let done=0;
+ const fin=ok=>{if(done)return;done=1;const v=inp.value.trim();if(ok&&v&&v!==old)shMut(a=>{const x=a.find(y=>String(y.id)===String(id));if(x)x.n=v});renderTabs()};
+ inp.onkeydown=e=>{e.stopPropagation();if(e.key==="Enter")fin(1);else if(e.key==="Escape")fin(0)};inp.onblur=()=>fin(1);inp.onclick=e=>e.stopPropagation()}
+function shMenuClose(){const m=$("shm");if(m)m.remove();document.removeEventListener("pointerdown",shMenuOut,true)}
+function shMenuOut(e){const m=$("shm");if(m&&!m.contains(e.target))shMenuClose()}
+function shMenu(id){if(String(id)!==curSheet)switchSheet(id);shMenuClose();const t=$("shs").querySelector('.sh[data-id="'+curSheet+'"]');if(!t)return;
+ const m=document.createElement("div");m.id="shm";const l=shList();
+ [["✎","Переименовать",()=>shRename(curSheet)],["⧉","Дублировать (с рисунками)",shDup],["🧹","Очистить рисунки",shClear],["🗑","Удалить идею",shDel,l.length<2,1]].forEach(([i,tx,fn,dis,dn])=>{const b=document.createElement("button");b.type="button";b.innerHTML="<span>"+i+"</span>";b.append(tx);if(dis)b.disabled=true;if(dn)b.className="dn";b.onclick=()=>{shMenuClose();fn()};m.append(b)});
+ document.body.append(m);const r=t.getBoundingClientRect();m.style.top=(r.bottom+6)+"px";m.style.left=Math.max(6,Math.min(innerWidth-m.offsetWidth-6,r.left))+"px";
+ setTimeout(()=>document.addEventListener("pointerdown",shMenuOut,true),0)}
+function renderTabs(){const box=$("shs");if(!box)return;box.innerHTML="";const l=shList();if(!l.some(x=>String(x.id)===curSheet))curSheet=String(l[0].id);
+ const q=(sym.match(QS)||[""])[0],lb=document.createElement("span");lb.className="shc";lb.innerHTML=sym.slice(0,sym.length-q.length)+(q?"<small>/"+q+"</small>":"");lb.title="Идеи для этой монеты";box.append(lb);
+ let act=null;l.forEach(x=>{const id=String(x.id),t=document.createElement("div");t.className="sh"+(id===curSheet?" on":"");t.dataset.id=id;
+  const n=document.createElement("span");n.className="n";n.textContent=x.n||"Идея";t.append(n);
+  if(id===curSheet){const mm=document.createElement("button");mm.className="mm";mm.type="button";mm.textContent="⋯";mm.title="Действия";mm.onclick=e=>{e.stopPropagation();shMenu(id)};t.append(mm);act=t}
+  t.onclick=()=>switchSheet(id);t.ondblclick=e=>{e.preventDefault();if(id!==curSheet)switchSheet(id);shRename(id)};t.oncontextmenu=e=>{e.preventDefault();shMenu(id)};box.append(t)});
+ const ad=document.createElement("button");ad.className="shadd";ad.type="button";ad.textContent="+";ad.title="Новый чистый график для этой монеты (те же котировки)";ad.onclick=shAdd;box.append(ad);
+ if(act)act.scrollIntoView({block:"nearest",inline:"nearest"})}
 const DASH=[[],[2,4],[7,5]],LV=[0,.236,.382,.5,.618,.786,1,1.618],LC=["#787b86","#f23645","#ff9800","#4caf50","#089981","#00bcd4","#787b86","#2962ff"];
 const pnl=(p,x)=>(p.side==="long"?x-p.entry:p.entry-x)*p.qty;
 /* ---------- отрисовка ---------- */
@@ -407,7 +507,7 @@ function hit(o,x,y){
 }
 function fin(){delete cur.down;if((cur.k==="text"||cur.k==="call")&&!cur.txt){const t=prompt("Текст:","");if(!t){cur=null;tool="cursor";mark();inv();return}cur.txt=t}fixLS(cur);if(cur.k==="ruler")cur.tmp=1;D.push(cur);sel=cur;cur=null;tool="cursor";mark();save();inv()}
 function polyEnd(){const P=cur.pts;P.pop();while(P.length>1){const a=pt2(P[P.length-1]),b=pt2(P[P.length-2]);if(Math.hypot(a.x-b.x,a.y-b.y)<4)P.pop();else break}if(P.length<2){cur=null;tool="cursor";mark();inv();return}fin()}
-const TDX=["pts","id","down","k","tmp","txt","l","name"];
+const TDX=["pts","id","down","k","tmp","txt","l","name","u","del"];
 function tdefSave(o){if(!o||!o.k||!TL[o.k])return;const a=store.get("tdef",{}),c={};for(const k in o)if(!TDX.includes(k))c[k]=o[k];a[o.k]=JSON.parse(JSON.stringify(c));store.set("tdef",a)}
 function mkD(k,p,q){const o={k,pts:TL[k][2]===1?[p]:[p,{...p}],id:Date.now(),down:q,c:"#2962ff",w:2,d:0,fa:15,...(TD[k]||{}),...(store.get("tdef",{})[k]||{})};o.fill=o.fill||o.c;return o}
 const divHit=q=>{if(q.y>=H-TX||rp.pick)return 0;const n=y=>Math.abs(q.y-y)<=6;if(VH&&n(VT))return"A";if(VH&&IH&&n(IT))return"B";if(!VH&&IH&&n(IT))return"A";return 0};
@@ -709,7 +809,7 @@ function wlAdd(){const inp=$("wlI");let s=inp.value.trim().toUpperCase().replace
   if(!favs.includes(s)){favs.push(s);store.set("favs",favs);renderFavs();wlPoll()}}
 $("wlB").onclick=()=>setWl(!wlOpen);$("wlX").onclick=()=>setWl(0);$("wlP").onclick=wlAdd;$("wlI").onkeydown=e=>{if(e.key==="Enter")wlAdd()};
 setInterval(wlPoll,5000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)wlPoll()});
-function setSym(s){s=s.trim().toUpperCase();if(!s)return;sym=s;$("sym").value=s;store.set("sym",s);D=store.get("draw:"+sym,[]);sel=null;cur=null;hReset();renderFavs();load()}
+function setSym(s){s=s.trim().toUpperCase();if(!s)return;try{saveD()}catch{}sym=s;$("sym").value=s;store.set("sym",s);curSheet=actOf(sym);D=loadD();sel=null;cur=null;hReset();renderTabs();renderFavs();load()}
 $("sym").onchange=()=>setSym($("sym").value);$("sym").onfocus=()=>$("sym").select();
 $("star").onclick=()=>{const i=favs.indexOf(sym);i<0?favs.push(sym):favs.splice(i,1);store.set("favs",favs);renderFavs();wlPoll()};
 J("/exchangeInfo?permissions=SPOT").then(d=>{$("syms").innerHTML=d.symbols.filter(s=>s.status==="TRADING"&&s.quoteAsset==="USDT").map(s=>`<option value="${s.symbol}">`).join("")}).catch(()=>{});
@@ -761,7 +861,7 @@ const toLoc=t=>{const d=new Date(t*1000);return`${d.getFullYear()}-${p2(d.getMon
 const sdlg=$("sd"),pop=$("pop"),NS="http://www.w3.org/2000/svg";let SDO=null,sdTab="s";
 if(store.get("tdefV",0)<2){store.set("tdef",{});store.set("tdefV",2)}
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
-const chg=()=>{if(!SDO)return;store.set("draw:"+sym,D.filter(o=>!o.tmp));tdefSave(SDO.o);inv()};
+const chg=()=>{if(!SDO)return;saveD();tdefSave(SDO.o);inv()};
 function hsl2hex(h,s,l){s/=100;l/=100;const a=s*Math.min(l,1-l),f=n=>{const k=(n+h/30)%12;return l-a*Math.max(-1,Math.min(k-3,9-k,1))};return"#"+hx(f(0)*255)+hx(f(8)*255)+hx(f(4)*255)}
 const PAL=(()=>{const o=["#ffffff","#dbdbdb","#b2b5be","#9598a1","#787b86","#5d606b","#434651","#2a2e39","#131722","#000000"],H=[355,28,45,58,122,172,188,210,262,300];[[90,100],[80,92],[70,85],[60,78],[50,70],[42,62],[34,56],[26,50]].forEach(([l,s])=>H.forEach(h=>o.push(hsl2hex(h,s,l))));return o})();
 const DA={0:"",1:"1 4",2:"5 4"};
@@ -871,7 +971,7 @@ $("sdT").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();e.target.blur()}e.
 /* открытие / закрытие */
 function openSD(o){for(const[k,v]of Object.entries(TD[o.k]||{}))if(o[k]===undefined)o[k]=v;o.fill=o.fill||o.c;if(o.k==="fib"||o.k==="fibx")lvs(o);SDO={o,snap:JSON.stringify(o)};sdTab="s";sdRender();sdlg.showModal()}
 $("sdOk").onclick=$("sdX").onclick=()=>sdlg.close();
-$("sdCancel").onclick=()=>{if(!SDO)return;const{o,snap}=SDO,r=JSON.parse(snap);for(const k in o)delete o[k];Object.assign(o,r);store.set("draw:"+sym,D.filter(o=>!o.tmp));sdlg.close()};
+$("sdCancel").onclick=()=>{if(!SDO)return;const{o,snap}=SDO,r=JSON.parse(snap);for(const k in o)delete o[k];Object.assign(o,r);saveD();sdlg.close()};
 sdlg.addEventListener("close",()=>{popHide();if(!SDO)return;tdefSave(SDO.o);SDO=null;lastSel=null;save();inv()});
 $("mg").onclick=()=>sel&&openSD(sel);
 const cdForm=()=>form($("cdB"),SC,ST,()=>{applyUI();saveST();inv()});
@@ -885,105 +985,291 @@ new ResizeObserver(resize).observe($("cvw"));addEventListener("resize",resize);
 if(!store.get("posClosed1",0)){for(const p of[...acct.pos])closePos(p,p.entry,"закрыто");store.set("posClosed1",1)}
 $("qty").value=store.get("qty",1000);$("qty").oninput=()=>store.set("qty",+$("qty").value||1000);
 {const x=String(store.get("rpx",1));$("rpX").value=x;if($("rpX").value!==x)$("rpX").value="1";rp.sp=+$("rpX").value}
-const flushD=()=>{try{store.set("draw:"+sym,D.filter(o=>!o.tmp))}catch{}};addEventListener("pagehide",flushD);document.addEventListener("visibilitychange",()=>{if(document.hidden)flushD()});$("sym").value=sym;D=store.get("draw:"+sym,[]);hReset();$("undoB").onclick=undo;$("redoB").onclick=redo;renderFavs();setWl(wlOpen);resize();load();
+
+/* ---------- изменения с других устройств применяются на лету ---------- */
+{let q=new Set(),tm=0;const busy=()=>cur||drag||SDO||sdlg.open||dlg.open;
+ const run=()=>{tm=0;if(busy()){tm=setTimeout(run,400);return}const ks=[...q];q.clear();
+  for(const k of ks){
+   if(k===dk()||k==="draw:"+sym&&curSheet==="main"){const sid=sel&&String(sel.id),tmp=D.filter(o=>o.tmp);D=loadD().concat(tmp);sel=sid==null?null:D.find(o=>String(o.id)===sid)||null;lastSel=null;hPush()}
+   else if(k==="sheets:"+sym){const l=shList();if(!l.some(x=>String(x.id)===curSheet)){curSheet=String(l[0].id);setAct(sym,curSheet);D=loadD();sel=null;lastSel=null;hReset()}renderTabs()}
+   else if(k==="favs"){favs=store.get("favs",[]);renderFavs();wlPoll()}
+   else if(k==="st"){Object.assign(ST,ST0(),store.get("st",{}));applyUI()}
+   else if(k==="cfg"){cfg=Object.assign(DEF(),store.get("cfg",{}));calc()}
+   else if(k==="indOn")indOn=store.get("indOn",true);
+   else if(k==="magnet")magnet=!!store.get("magnet",false);
+   else if(k==="lock"){lock=!!store.get("lock",false);sel=null}
+   else if(k==="hide"){hide=!!store.get("hide",false);sel=null}
+   else if(k==="acct")acct=store.get("acct",acct0());
+   else if(k==="favT"){favT=store.get("favT",[]).filter(x=>TL[x]&&x!=="long"&&x!=="short");if(window.favRender)favRender()}
+   else if(k==="qty")$("qty").value=store.get("qty",1000);
+  }
+  mark();inv()};
+ addEventListener("trader-remote",e=>{for(const k of e.detail||[])q.add(k);if(!tm)tm=setTimeout(run,60)})}
+const flushD=()=>{try{saveD()}catch{}};addEventListener("pagehide",flushD);document.addEventListener("visibilitychange",()=>{if(document.hidden)flushD()});$("sym").value=sym;curSheet=actOf(sym);D=loadD();hReset();renderTabs();$("undoB").onclick=undo;$("redoB").onclick=redo;renderFavs();setWl(wlOpen);resize();load();
 }
 </script>
 <script>
-/* хранилище: localStorage + зеркало в IndexedDB + синхронизация между устройствами (приватный GitHub Gist) */
+/* хранилище: localStorage + зеркало в IndexedDB + синхронизация между устройствами (приватный GitHub Gist)
+   v2: рисунки сливаются по отдельным объектам (с метками времени и «надгробиями» удаления),
+   настройки — по ключам (последняя правка побеждает), изменения применяются на лету, без перезагрузки. */
 (function(){
- const KEYS=["st","lay","indOn","sym","tf","favs","cfg","acct","magnet","lock","bw","qty","rpx","wl","favT","favPos","tdef","hide","tpl","tdefV","themeV","posClosed1"],ok=k=>KEYS.includes(k)||/^draw:/.test(k);
+ const KEYS=["st","lay","indOn","sym","tf","favs","cfg","acct","magnet","lock","bw","qty","rpx","wl","favT","favPos","tdef","hide","tpl","tdefV","themeV","posClosed1","sact"],
+  ok=k=>KEYS.includes(k)||/^(draw|sheets):/.test(k),
+  MERGE=k=>/^(draw|sheets):/.test(k);
  /* то, что относится к конкретному экрану/устройству, не синхронизируем */
- const LOCALK=["sym","tf","bw","wl","lay","rpx","tdefV","themeV","posClosed1"],sy=k=>ok(k)&&!LOCALK.includes(k);
+ const LOCALK=["sym","tf","bw","wl","lay","rpx","tdefV","themeV","posClosed1","sact","favPos"],sy=k=>ok(k)&&!LOCALK.includes(k);
  const MEM={},pend=new Set();let db=null,L=null;try{L=window.localStorage}catch{}
  try{if(L)for(let i=0;i<L.length;i++){const k=L.key(i);if(ok(k))MEM[k]=L.getItem(k)}}catch{}
  const lsG=k=>{try{return L&&L.getItem(k)}catch{return null}},lsS=(k,v)=>{try{L&&L.setItem(k,v)}catch{}},lsD=k=>{try{L&&L.removeItem(k)}catch{}};
  const open=()=>new Promise(res=>{try{const r=indexedDB.open("trader-db",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>res(r.result);r.onerror=r.onblocked=()=>res(null);setTimeout(()=>res(null),2500)}catch{res(null)}});
  const readAll=d=>new Promise(res=>{const o={};try{const q=d.transaction("kv").objectStore("kv").openCursor();q.onsuccess=()=>{const c=q.result;if(c){o[c.key]=c.value;c.continue()}else res(o)};q.onerror=()=>res(o)}catch{res(o)}});
- const put=(k,v)=>{if(!db)return;const p=new Promise(res=>{try{const t=db.transaction("kv","readwrite");t.objectStore("kv").put(v,k);t.oncomplete=t.onerror=t.onabort=()=>res()}catch{res()}});pend.add(p);p.then(()=>pend.delete(p))};
+ const idb=(k,v,del)=>{if(!db)return;const p=new Promise(res=>{try{const t=db.transaction("kv","readwrite");del?t.objectStore("kv").delete(k):t.objectStore("kv").put(v,k);t.oncomplete=t.onerror=t.onabort=()=>res()}catch{res()}});pend.add(p);p.then(()=>pend.delete(p))};
+ const put=(k,v)=>idb(k,v,0);
+ const pj=s=>{try{return JSON.parse(s)}catch{return undefined}};
 
- /* ---------- синхронизация ---------- */
- const API="https://api.github.com/gists",FN="trader-sync.json";
- let TS={},C=null,tmr=0,chain=Promise.resolve(),appStarted=false,pendCh=[],lastOk=+(lsG("sync:last")||0),err="";
- try{TS=JSON.parse(lsG("sync:ts")||"{}")||{}}catch{}
- try{C=JSON.parse(lsG("sync:cfg")||"null")}catch{}
- const saveTS=()=>lsS("sync:ts",JSON.stringify(TS));
+ /* ---------- часы: монотонное время, выровненное по серверу GitHub ---------- */
+ let OFF=+(lsG("sync2:off")||0),HL=+(lsG("sync2:hl")||0);
+ const now=()=>{const t=Math.max(Date.now()+OFF,HL+1);HL=t;return t};
+
+ /* ---------- утилиты слияния ---------- */
+ const canon=v=>{if(v===null||typeof v!=="object")return JSON.stringify(v);if(Array.isArray(v))return"["+v.map(canon).join(",")+"]";return"{"+Object.keys(v).sort().map(k=>JSON.stringify(k)+":"+canon(v[k])).join(",")+"}"};
+ const idc=(a,b)=>{const x=+a,y=+b;return((isNaN(x)||isNaN(y))?String(a).localeCompare(String(b)):x-y)||String(a).localeCompare(String(b))};
+ const TOMB_TTL=45*864e5;
+ function mergeArr(a,b,T){
+  const m=new Map();
+  for(const x of[].concat(a||[],b||[])){
+   if(!x||typeof x!=="object"||x.id==null)continue;
+   const id=String(x.id),y=m.get(id);
+   if(!y){m.set(id,x);continue}
+   const xu=+x.u||0,yu=+y.u||0;
+   if(xu>yu||(xu===yu&&canon(x)>canon(y)))m.set(id,x);
+  }
+  const lim=T-TOMB_TTL;
+  return[...m.values()].filter(x=>!(x.del&&(+x.u||0)<lim)).sort((p,q)=>idc(p.id,q.id));
+ }
+ const sameArr=(a,b)=>canon([...(a||[])].sort((p,q)=>idc(p&&p.id,q&&q.id)))===canon([...(b||[])].sort((p,q)=>idc(p&&p.id,q&&q.id)));
+ const symOf=k=>{const m=/^(?:draw|sheets):([^#]+)/.exec(k);return m?m[1]:null};
+ const sheetOf=k=>{const m=/^draw:[^#]+(?:#(.+))?$/.exec(k);return m?(m[1]||"main"):null};
+ const fileOf=k=>{const s=symOf(k);return s?"s_"+s.replace(/[^A-Za-z0-9._-]/g,c=>"~"+c.charCodeAt(0).toString(16))+".json":"settings.json"};
+ const GOODF=/^(settings|s_.+)\.json$/;
+
+ /* ---------- состояние синхронизации ---------- */
+ const API="https://api.github.com/gists",META="trader-meta.json",OLD="trader-sync.json";
+ let TS={},C=null,RC=null,joinNext=false,pendingLocal=false,appStarted=false,inflight=null,rerun=false,timer=0,timerAt=0,backoff=0,lastOk=+(lsG("sync2:last")||0);
+ const S={st:"off",err:""};
+ try{TS=JSON.parse(lsG("sync2:ts")||"{}")||{}}catch{}
+ try{C=JSON.parse(lsG("sync2:cfg")||"null")}catch{}
+ if(!C){ /* переезд со старой версии: тот же токен и gist, без повторного ввода */
+  try{const o=JSON.parse(lsG("sync:cfg")||"null");if(o&&o.tok&&o.gid){C={tok:o.tok,gid:o.gid};lsS("sync2:cfg",JSON.stringify(C));
+   if(!Object.keys(TS).length){try{TS=JSON.parse(lsG("sync:ts")||"{}")||{}}catch{}}}}catch{}
+ }
+ if(C)S.st="ok";
+ const saveTS=()=>{lsS("sync2:ts",JSON.stringify(TS));lsS("sync2:hl",String(HL));lsS("sync2:off",String(OFF))};
  const E=id=>document.getElementById(id);
- const dirty=()=>{if(!C)return;clearTimeout(tmr);tmr=setTimeout(()=>run(false).catch(()=>{}),4000)};
- async function gj(m,url,body){
-  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),15000);
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+ /* ---------- сеть ---------- */
+ const SE=(code,message)=>Object.assign(new Error(message),{code});
+ async function gh(method,path,body,o){
+  o=o||{};const ac=new AbortController(),t=setTimeout(()=>ac.abort(),o.ms||20000);
   try{
-   const r=await fetch(url,{method:m,signal:ac.signal,headers:{Authorization:"Bearer "+C.tok,Accept:"application/vnd.github+json","Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});
-   if(!r.ok)throw new Error(r.status===401?"Неверный токен":r.status===403?"Нет доступа или лимит запросов":r.status===404?"Gist не найден":"Ошибка сервера "+r.status);
-   return await r.json();
-  }catch(e){throw e.name==="AbortError"?new Error("Нет ответа от GitHub"):e}
-  finally{clearTimeout(t)}
+   const h={Authorization:"Bearer "+C.tok,Accept:"application/vnd.github+json"};
+   if(body)h["Content-Type"]="application/json";if(o.etag)h["If-None-Match"]=o.etag;
+   const r=await fetch(API+path,{method,headers:h,body:body?JSON.stringify(body):undefined,signal:ac.signal,cache:"no-store",keepalive:!!o.keep});
+   if(r.status===304)return{r,j:null,nm:true};
+   if(!r.ok){
+    if(r.status===401)throw SE("auth","Токен недействителен или отозван — создайте новый");
+    if(r.status===403){if(r.headers.get("x-ratelimit-remaining")==="0")throw SE("limit","Лимит запросов GitHub — повторю позже");throw SE("auth","Нет доступа: у токена должно быть право gist")}
+    if(r.status===404)throw SE("gone","Облачное хранилище не найдено (gist удалён?)");
+    if(r.status===422)throw SE("srv","GitHub отклонил данные (слишком большой файл?)");
+    throw SE("srv","Ошибка сервера GitHub ("+r.status+")");
+   }
+   return{r,j:await r.json()};
+  }catch(e){
+   if(e&&e.code)throw e;
+   throw SE("net",e&&e.name==="AbortError"?"Нет ответа от GitHub":"Нет сети");
+  }finally{clearTimeout(t)}
+ }
+ async function readFile(f){
+  let txt=f.content;
+  if(f.truncated||txt==null){const r=await fetch(f.raw_url,{cache:"no-store"});if(!r.ok)throw SE("srv","Не удалось прочитать файл из облака");txt=await r.text()}
+  return pj(txt);
+ }
+ async function pull(){
+  const x=await gh("GET","/"+C.gid,null,{etag:RC&&RC.etag});
+  if(x.nm&&RC)return RC;
+  const{r,j}=x,files={};let legacy=null;
+  await Promise.all(Object.entries(j.files||{}).map(async([n,f])=>{
+   if(n===META)return;
+   if(n===OLD){legacy=await readFile(f);return}
+   if(!GOODF.test(n))return;
+   const o=await readFile(f);
+   if(o&&o.keys&&typeof o.keys==="object")files[n]={keys:o.keys};
+  }));
+  RC={files,legacy,etag:r.headers.get("ETag")};
+  return RC;
  }
  async function find(){
-  for(let p=1;p<=5;p++){const a=await gj("GET",API+"?per_page=100&page="+p);for(const g of a)if(g.files&&g.files[FN])return g.id;if(a.length<100)break}
+  for(let p=1;p<=5;p++){const{j}=await gh("GET","?per_page=100&page="+p);for(const g of j)if(g.files&&(g.files[META]||g.files[OLD]))return g.id;if(j.length<100)break}
   return null;
  }
- async function getRemote(){
-  const g=await gj("GET",API+"/"+C.gid),f=g.files&&g.files[FN];if(!f)return{keys:{}};
-  let txt=f.content;if(f.truncated||txt==null)txt=await(await fetch(f.raw_url)).text();
-  try{const j=JSON.parse(txt);return j&&typeof j.keys==="object"&&j.keys?j:{keys:{}}}catch{return{keys:{}}}
- }
- /* mode: "boot" — применить облачные изменения до старта приложения; "user" — применить сразу (после этого перезагрузка); false — только отправить своё и запомнить, что есть новое */
- const run=mode=>chain=chain.catch(()=>{}).then(()=>_run(mode));
- async function _run(mode){
-  if(!C)return[];
-  try{
-   const R=await getRemote(),rk=R.keys,out={},ch=[];let push=false;
-   const ap=mode==="boot"?!appStarted:mode==="user";
-   const ks=new Set([...Object.keys(rk).filter(sy),...Object.keys(MEM).filter(sy)]);
-   for(const k of ks){
-    const lt=+TS[k]||0,r=rk[k],rt=r&&+r.t||0;
-    if(r&&typeof r.v==="string"&&rt>lt){
-     out[k]=r;ch.push(k);
-     if(ap){MEM[k]=r.v;lsS(k,r.v);put(k,r.v);TS[k]=rt}
-    }else if(k in MEM){
-     const t=lt||Date.now();TS[k]=t;out[k]={t,v:MEM[k]};if(!r||t>rt)push=true;
-    }else if(r)out[k]=r;
+
+ /* ---------- ядро: сверка локального и облачного ---------- */
+ function reconcile(R,join){
+  const T=now(),RK={},rf=R.files;
+  for(const fn in rf)for(const k in rf[fn].keys){const x=rf[fn].keys[k];if(sy(k)&&x&&typeof x==="object")RK[k]=x}
+  if(!Object.keys(rf).length&&R.legacy&&R.legacy.keys)for(const k in R.legacy.keys){ /* данные старого формата */
+   if(!sy(k))continue;const x=R.legacy.keys[k],v=x&&typeof x.v==="string"?pj(x.v):undefined;if(v!==undefined)RK[k]={t:+x.t||0,v};
+  }
+  const keys=[...new Set([...Object.keys(RK),...Object.keys(MEM).filter(sy)])];
+  keys.sort((a,b)=>(/^sheets:/.test(b)?1:0)-(/^sheets:/.test(a)?1:0)); /* сначала списки идей: от них зависит, какие рисунки удалены */
+  const apply=[],dirty=new Set(),final={},dead={};
+  for(const k of keys){
+   const r=RK[k],has=k in MEM,fn=fileOf(k);
+   if(MERGE(k)){
+    const sid=sheetOf(k),s=symOf(k);
+    if(sid&&dead[s]&&dead[s].has(sid)){ /* идея удалена на каком-то устройстве */
+     if(has)apply.push({k,del:1});if(r)dirty.add(fn);final[k]=null;continue;
+    }
+    const la=has?pj(MEM[k]):[],lA=Array.isArray(la)?la:[],ra=r&&Array.isArray(r.v)?r.v:[];
+    const m=mergeArr(lA,ra,T);
+    if(/^sheets:/.test(k))dead[s]=new Set(m.filter(x=>x.del).map(x=>String(x.id)));
+    if(!m.length&&!has)continue;
+    final[k]={t:T,v:m};
+    if(!has||!sameArr(m,lA))apply.push({k,v:m});
+    if(!r||!sameArr(m,ra))dirty.add(fn);
+    continue;
    }
-   if(push)await gj("PATCH",API+"/"+C.gid,{files:{[FN]:{content:JSON.stringify({v:1,upd:Date.now(),keys:out})}}});
-   saveTS();lastOk=Date.now();lsS("sync:last",String(lastOk));err="";
-   pendCh=ap?[]:ch;ui();return ch;
-  }catch(e){err=e.message||String(e);ui();throw e}
+   /* обычные настройки: побеждает более новая правка */
+   const lt=+TS[k]||0,rt=r?(+r.t||0):0;
+   if(r&&has){
+    const lv=pj(MEM[k]);
+    if(canon(r.v)===canon(lv)){if(rt>lt)TS[k]=rt;final[k]={t:Math.max(lt,rt),v:r.v};continue}
+    if(join||rt>lt||(rt===lt&&canon(r.v)>canon(lv))){final[k]={t:rt,v:r.v};apply.push({k,v:r.v,t:rt});TS[k]=rt}
+    else{final[k]={t:lt||T,v:lv};if(!lt)TS[k]=T;dirty.add(fn)}
+   }else if(r){final[k]={t:rt,v:r.v};apply.push({k,v:r.v,t:rt})}
+   else if(has){const t=lt||T;TS[k]=t;final[k]={t,v:pj(MEM[k])};dirty.add(fn)}
+  }
+  const patch={};
+  for(const n of dirty){
+   const base={};if(rf[n])Object.assign(base,rf[n].keys); /* чужие/неизвестные ключи сохраняем как есть */
+   for(const k in final){if(fileOf(k)!==n)continue;if(final[k]===null)delete base[k];else base[k]=final[k]}
+   if(Object.keys(base).length)patch[n]={content:JSON.stringify({v:2,upd:T,keys:base})};
+   else if(rf[n])patch[n]=null;
+  }
+  return{apply,patch};
  }
- function msg(t){const m=E("syMsg");if(m)m.textContent=t||""}
- function ui(){
-  const on=!!C;
-  if(E("syOff")){E("syOff").hidden=on;E("syOn").hidden=!on;
-   E("syInfo").textContent=on?("Подключено"+(lastOk?" · последняя синхронизация: "+new Date(lastOk).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}):"")+(err?" · ошибка: "+err:"")):"Не подключено"}
-  let b=E("syBn");
-  if(pendCh.length){
-   if(!b){b=document.createElement("div");b.id="syBn";b.innerHTML='<span>☁ Есть изменения с другого устройства</span><button class="on" type="button">Обновить</button>';document.body.append(b);
-    b.querySelector("button").onclick=applyNow}
-  }else if(b)b.remove();
+ function applyLocal(list){
+  const ch=[];
+  for(const a of list){
+   if(a.del){delete MEM[a.k];lsD(a.k);idb(a.k,0,1);ch.push(a.k);continue}
+   const s=JSON.stringify(a.v);if(MEM[a.k]===s)continue;
+   MEM[a.k]=s;lsS(a.k,s);put(a.k,s);ch.push(a.k);
+   if(a.t){TS[a.k]=a.t;if(a.t>HL)HL=a.t}
+  }
+  return ch;
  }
- async function applyNow(){try{const ch=await run("user");await api.flush();if(ch.length)location.reload();else ui()}catch(e){msg(e.message)}}
+ function cacheAfterPatch(patch){
+  if(!RC)return;
+  for(const n in patch){if(patch[n]===null)delete RC.files[n];else{const o=pj(patch[n].content);if(o&&o.keys)RC.files[n]={keys:o.keys}}}
+ }
+ async function cycle(){
+  if(!C)return[];
+  setState("sync");
+  const R=await pull(),join=joinNext;
+  pendingLocal=false;
+  const rec=reconcile(R,join),ch=applyLocal(rec.apply);
+  if(Object.keys(rec.patch).length){
+   const{r,j}=await gh("PATCH","/"+C.gid,{files:rec.patch});
+   cacheAfterPatch(rec.patch);RC.etag=r.headers.get("ETag");
+   const sv=Date.parse(j&&j.updated_at);if(sv){const o=sv-Date.now();if(Math.abs(o-OFF)>1500)OFF=Math.max(-864e5,Math.min(864e5,o))}
+  }
+  joinNext=false;saveTS();lastOk=Date.now();lsS("sync2:last",String(lastOk));S.err="";
+  setState(pendingLocal?"pend":"ok");
+  if(ch.length&&appStarted){window.dispatchEvent(new CustomEvent("trader-remote",{detail:ch}));toast("☁ Обновлено с другого устройства")}
+  return ch;
+ }
+ function go(){
+  if(inflight){rerun=true;return inflight}
+  inflight=(async()=>{
+   try{await cycle();backoff=0;return true}
+   catch(e){fail(e);return false}
+   finally{inflight=null;if(rerun){rerun=false;kick(250)}}
+  })();
+  return inflight;
+ }
+ function fail(e){
+  S.err=(e&&e.message)||String(e);const c=e&&e.code;
+  if(c==="auth"||c==="gone"){setState("err");return}
+  setState(c==="net"?"offline":"err");
+  backoff=Math.min(120000,(backoff||4000)*2);kick(backoff);
+ }
+ function kick(ms){
+  if(!C)return;const at=Date.now()+ms;
+  if(timer&&timerAt<=at)return;
+  clearTimeout(timer);timerAt=at;timer=setTimeout(()=>{timer=0;timerAt=0;go()},ms);
+ }
+ /* отправка при сворачивании/закрытии вкладки */
+ function flushHide(){
+  if(!C||!pendingLocal||!RC||inflight)return;
+  try{
+   const rec=reconcile(RC,false);if(!Object.keys(rec.patch).length)return;
+   const body=JSON.stringify({files:rec.patch});if(body.length>60000)return;
+   fetch(API+"/"+C.gid,{method:"PATCH",keepalive:true,headers:{Authorization:"Bearer "+C.tok,Accept:"application/vnd.github+json","Content-Type":"application/json"},body}).catch(()=>{});
+  }catch{}
+ }
 
  /* ---------- интерфейс ---------- */
+ const LBL={off:"Не подключено",ok:"Всё синхронизировано",sync:"Синхронизация…",pend:"Отправляю изменения…",offline:"Нет сети — синхронизирую позже",err:"Ошибка синхронизации"};
+ function setState(st){S.st=C?st:"off";ui()}
+ function ago(t){if(!t)return"ещё не было";const s=Math.max(0,Math.round((Date.now()-t)/1000));if(s<8)return"только что";if(s<60)return s+" с назад";if(s<3600)return Math.floor(s/60)+" мин назад";if(s<86400)return Math.floor(s/3600)+" ч назад";return new Date(t).toLocaleDateString()}
+ let toastT=0;
+ function toast(t){let b=E("syBn");if(!b){b=document.createElement("div");b.id="syBn";document.body.append(b)}b.textContent=t;b.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>b.classList.remove("show"),3200)}
+ function stats(){
+  let coins=new Set(),ideas=0,objs=0;
+  for(const k in MEM){if(!/^draw:/.test(k))continue;const a=pj(MEM[k]);if(!Array.isArray(a))continue;const n=a.filter(x=>x&&!x.del).length;if(n){objs+=n;ideas++;coins.add(symOf(k))}}
+  return{coins:coins.size,ideas,objs};
+ }
+ function ui(){
+  const b=E("syB");
+  if(b){b.className=b.className.replace(/\bs-\w+/g,"").trim()+" s-"+S.st;b.title=C?(LBL[S.st]+(S.err&&S.st!=="ok"?": "+S.err:"")):"Синхронизация между устройствами"}
+  const card=E("syCard");if(!card)return;
+  card.className="sycard s-"+S.st;
+  E("syState").textContent=LBL[S.st];
+  E("syInfo").textContent=C?((S.err&&(S.st==="err"||S.st==="offline")?S.err+" · ":"")+"Обновлено: "+ago(lastOk)):"Рисунки, идеи, избранное и настройки будут одинаковыми на всех ваших устройствах.";
+  E("syOff").hidden=!!C;E("syOn").hidden=!C;
+  if(C){const s=stats();E("syN1").textContent=s.coins;E("syN2").textContent=s.ideas;E("syN3").textContent=s.objs}
+ }
+ function msg(t,bad){const m=E("syMsg");if(m){m.textContent=t||"";m.className=bad?"bad":""}}
+ const errTxt=e=>(e&&e.message)||String(e);
  function wire(){
   if(!E("syB"))return;
-  E("syB").onclick=()=>{msg("");ui();E("syd").showModal()};
+  E("syB").onclick=()=>{msg("");ui();E("syd").showModal();if(C)kick(0)};
   E("syClose").onclick=()=>E("syd").close();
+  E("syTokEye").onclick=()=>{const i=E("syTok");i.type=i.type==="password"?"text":"password"};
   E("syGo").onclick=async()=>{
-   const tok=E("syTok").value.trim();if(!tok)return;msg("Подключаюсь…");const old=C;
+   const tok=E("syTok").value.trim();if(!tok)return msg("Вставьте токен",1);
+   const btn=E("syGo");btn.disabled=true;msg("Подключаюсь…");const old=C;
    try{
-    C={tok,gid:""};let gid=await find();
-    if(gid&&!confirm("В облаке уже есть данные. Если на этом устройстве они отличаются, при подключении облачные версии заменят локальные. Продолжить?")){C=old;msg("Отменено");return}
-    if(!gid)gid=(await gj("POST",API,{description:"Trader sync (не удаляйте)",public:false,files:{[FN]:{content:JSON.stringify({v:1,keys:{}})}}})).id;
-    C={tok,gid};lsS("sync:cfg",JSON.stringify(C));E("syTok").value="";
-    const ch=await run("user");await api.flush();
-    if(ch.length){location.reload();return}
-    msg("Подключено. Остальные устройства: вставьте тот же токен.");ui();
-   }catch(e){C=old;msg(e.message||String(e))}
+    C={tok,gid:""};let gid=await find(),existing=!!gid;
+    if(existing&&!confirm("В облаке уже есть данные. Рисунки и идеи с этого устройства будут объединены с облачными (ничего не пропадёт), а настройки и избранное возьмутся из облака. Продолжить?")){C=old;msg("Отменено");btn.disabled=false;return}
+    if(!gid){msg("Создаю приватное хранилище…");gid=(await gh("POST","",{description:"Trader sync (не удаляйте)",public:false,files:{[META]:{content:JSON.stringify({v:2})}}})).j.id}
+    C={tok,gid};RC=null;joinNext=existing;lsS("sync2:cfg",JSON.stringify(C));lsD("sync:cfg");E("syTok").value="";
+    setState("sync");msg("Синхронизирую…");
+    const okk=await go();
+    if(okk){msg(existing?"Готово: данные объединены. Это же сделайте на других устройствах с тем же токеном.":"Подключено. На других устройствах вставьте тот же токен.")}
+    else msg(S.err,1);
+   }catch(e){C=old;if(!old){lsD("sync2:cfg")}msg(errTxt(e),1);ui()}
+   btn.disabled=false;
   };
-  E("syNow").onclick=async()=>{msg("Синхронизирую…");try{const ch=await run("user");await api.flush();if(ch.length){location.reload();return}msg("Готово")}catch(e){msg(e.message)}};
-  E("syDis").onclick=()=>{if(!confirm("Отключить синхронизацию на этом устройстве? Данные останутся и здесь, и в облаке."))return;C=null;pendCh=[];lsD("sync:cfg");msg("Отключено");ui()};
+  E("syNow").onclick=async()=>{msg("Синхронизирую…");const okk=await go();msg(okk?"Готово":S.err,!okk)};
+  E("syDis").onclick=()=>{
+   if(!confirm("Отключить синхронизацию на этом устройстве? Данные останутся и здесь, и в облаке."))return;
+   C=null;RC=null;clearTimeout(timer);timer=0;lsD("sync2:cfg");lsD("sync:cfg");S.err="";msg("Отключено");setState("off");
+  };
   E("syExp").onclick=async()=>{
    const data={};for(const k in MEM)if(ok(k))try{data[k]=JSON.parse(MEM[k])}catch{}
-   const name="trader-backup-"+new Date().toISOString().slice(0,10)+".json",f=new File([JSON.stringify({app:"trader",v:1,exp:new Date().toISOString(),data})],name,{type:"application/json"});
+   const name="trader-backup-"+new Date().toISOString().slice(0,10)+".json",f=new File([JSON.stringify({app:"trader",v:2,exp:new Date().toISOString(),data})],name,{type:"application/json"});
    try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}}catch(e){if(e&&e.name==="AbortError")return}
    const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
   };
@@ -994,27 +1280,39 @@ const flushD=()=>{try{store.set("draw:"+sym,D.filter(o=>!o.tmp))}catch{}};addEve
     const j=JSON.parse(await f.text()),d=j&&j.app==="trader"&&j.data;if(!d)throw 0;
     const ks=Object.keys(d).filter(ok);if(!ks.length)throw 0;
     if(!confirm("Заменить данные на этом устройстве данными из файла ("+ks.length+" параметров)?"))return;
-    for(const k of ks)api.set(k,d[k]);await api.flush();location.reload();
-   }catch{msg("Файл не подходит")}
+    const T=now();
+    for(const k of ks){let v=d[k];if(MERGE(k)&&Array.isArray(v))v=v.map(x=>x&&typeof x==="object"&&!x.del?{...x,u:T}:x);api.set(k,v)}
+    await api.flush();location.reload();
+   }catch{msg("Файл не подходит",1)}
   };
+  setInterval(()=>{if(E("syd").open)ui()},10000);
   ui();
  }
 
- const api=window.__store={ok,
+ const api=window.__store={ok,now,
   get(k,d){if(!(k in MEM))return d;try{const v=JSON.parse(MEM[k]);return v??d}catch{return d}},
-  set(k,v){const s=JSON.stringify(v);if(MEM[k]===s)return;MEM[k]=s;lsS(k,s);put(k,s);if(sy(k)){TS[k]=Date.now();saveTS();dirty()}},
+  set(k,v){
+   const s=JSON.stringify(v);if(MEM[k]===s)return;
+   MEM[k]=s;lsS(k,s);put(k,s);
+   if(sy(k)){if(!MERGE(k)){TS[k]=now();saveTS()}pendingLocal=true;if(C){if(S.st!=="sync")setState("pend");kick(1200)}}
+  },
+  del(k){if(!(k in MEM))return;delete MEM[k];lsD(k);idb(k,0,1);if(sy(k)){pendingLocal=true;if(C)kick(1200)}},
   all(){const o={};for(const k in MEM)try{o[k]=JSON.parse(MEM[k])}catch{}return o},
   flush:()=>Promise.all([...pend])};
 
- document.addEventListener("visibilitychange",()=>{if(!C)return;if(document.hidden){clearTimeout(tmr)}run(false).catch(()=>{})});
- setInterval(()=>{if(C&&!document.hidden)run(false).catch(()=>{})},90000);
- addEventListener("online",()=>{if(C)run(false).catch(()=>{})});
+ document.addEventListener("visibilitychange",()=>{if(!C)return;if(document.hidden)flushHide();else kick(0)});
+ addEventListener("pagehide",flushHide);
+ addEventListener("focus",()=>{if(C)kick(0)});
+ addEventListener("online",()=>{if(C){backoff=0;kick(0)}});
+ addEventListener("offline",()=>{if(C)setState("offline")});
+ setInterval(()=>{if(C&&!document.hidden&&S.st!=="err"||(C&&S.st==="err"&&S.err&&!/Токен|Нет доступа|не найдено/.test(S.err)&&!document.hidden))kick(0)},15000);
 
  (async()=>{db=await open();
   if(db){const o=await readAll(db);for(const k in o)if(ok(k)&&!(k in MEM)){MEM[k]=o[k];lsS(k,o[k])}for(const k in MEM)if(!(k in o))put(k,MEM[k])}
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch{}
-  if(C)try{await Promise.race([run("boot"),new Promise((_,j)=>setTimeout(()=>j(new Error("таймаут")),4000))])}catch{}
+  if(C)try{await Promise.race([go(),sleep(3500)])}catch{}
   wire();appStarted=true;APP()})();
+ window.__sync={reconcile,mergeArr,canon,go,state:()=>({...S,C:!!C}),mem:MEM};
 })();
 
 </script></body></html>
