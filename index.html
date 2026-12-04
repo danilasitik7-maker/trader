@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Trader</title>
 <style>
 :root{--bg:#000;--pn:#0c0c0e;--ln:#222226;--tx:#d1d4dc;--mt:#787b86;--ac:#2962ff;--up:#26a65b;--dn:#e0414b}
@@ -16,7 +16,7 @@ button{cursor:pointer}button:hover{background:var(--ln)}button.on{background:var
 #tools{display:flex;flex-direction:column;gap:2px;padding:4px;background:var(--pn);border-right:1px solid var(--ln)}
 #tools button{width:34px;height:34px;padding:0;border:0;background:none;font-size:16px}#tools button:hover{background:var(--ln)}#tools button.on{background:var(--ac)}
 #tools hr{width:26px;border:0;border-top:1px solid var(--ln);margin:3px auto}
-#cvw{flex:1;position:relative;min-width:0}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#cvw{flex:1;position:relative;min-width:0}html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .lg{position:absolute;left:8px;pointer-events:none;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
 #mini{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:flex;gap:4px;background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:4px;z-index:5}
 #mini[hidden]{display:none}#mini input[type=color]{width:30px;height:28px;padding:0}
@@ -658,9 +658,10 @@ let zT;const zs=()=>{clearTimeout(zT);zT=setTimeout(()=>store.set("bw",V.bw),400
 function zoom(x,f){const i=I(x);V.bw=clamp(V.bw*f,1.5,80);V.r=i+(PW()-x)/V.bw;zs()}
 function scaleY(f){const c=(V.lo+V.hi)/2,h=(V.hi-V.lo)/2*f;V.auto=false;V.lo=c-h;V.hi=c+h}
 const tradeHit=y=>{for(const p of acct.pos)if(p.sym===sym)for(const k of["sl","tp"])if(Math.abs(Yp(p[k])-y)<7)return{p,key:k}};
+let xhT=0;
 cv.addEventListener("pointerdown",e=>{
   cv.setPointerCapture(e.pointerId);const q=xy(e);ptrs.set(e.pointerId,q);mx=q.x;my=q.y;
-  if(ptrs.size===2){const[a,b]=[...ptrs.values()];drag={m:"pinch",d:Math.hypot(a.x-b.x,a.y-b.y),bw:V.bw};cur=null;return}
+  if(ptrs.size===2){clearTimeout(xhT);xhT=0;const[a,b]=[...ptrs.values()];drag={m:"pinch",d:Math.hypot(a.x-b.x,a.y-b.y),bw:V.bw};cur=null;return}
   if(rp.pick){if(q.x<PW())pickStart(q);return}
   const dv=divHit(q);if(dv){drag={m:"div",k:dv,y0:q.y,v:LAY.v,i:LAY.i};return}
   if(q.x>PW()){drag={m:"scale",y0:q.y,lo:V.lo,hi:V.hi};return}
@@ -679,10 +680,13 @@ cv.addEventListener("pointerdown",e=>{
     sel=null;
   }
   drag={m:"pan",x0:q.x,y0:q.y,r0:V.r,lo:V.lo,hi:V.hi,inP:q.y<PH};inv();
+  clearTimeout(xhT);xhT=0;
+  if(e.pointerType==="touch"&&ptrs.size===1)xhT=setTimeout(()=>{xhT=0;if(drag&&drag.m==="pan"&&ptrs.size===1&&Math.hypot(mx-drag.x0,my-drag.y0)<8){drag={m:"xh"};if(navigator.vibrate)try{navigator.vibrate(8)}catch(_){}inv()}},230);
 });
 cv.addEventListener("pointermove",e=>{
   const q=xy(e);mx=q.x;my=q.y;if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,q);
   if(cur){cur.pts[cur.pts.length-1]=snap(q);fixLS(cur)}
+  if(xhT&&drag&&drag.m==="pan"&&Math.hypot(q.x-drag.x0,q.y-drag.y0)>8){clearTimeout(xhT);xhT=0}
   if(drag){const d=drag;
     if(d.m==="pinch"&&ptrs.size===2){const[a,b]=[...ptrs.values()],c=(a.x+b.x)/2;const nb=d.bw*Math.hypot(a.x-b.x,a.y-b.y)/d.d;zoom(c,nb/V.bw)}
     else if(d.m==="pan"){V.r=d.r0-(q.x-d.x0)/V.bw;if(d.inP&&Math.abs(q.y-d.y0)>4&&!sel){V.auto=false;const k=(V.hi-V.lo)/PH;const s=(q.y-d.y0)*k;V.lo=d.lo+s;V.hi=d.hi+s}}
@@ -695,7 +699,7 @@ cv.addEventListener("pointermove",e=>{
   }else{cv.style.cursor=divHit(q)?"row-resize":q.x>PW()?"ns-resize":q.y>H-TX?"ew-resize":tool!=="cursor"?"crosshair":(!hide&&!lock&&(tradeHit(q.y)||D.some(o=>hit(o,q.x,q.y))))?"pointer":"crosshair"}
   inv();
 });
-const up=e=>{const q=xy(e);ptrs.delete(e.pointerId);
+const up=e=>{const q=xy(e);ptrs.delete(e.pointerId);clearTimeout(xhT);xhT=0;if(e.pointerType==="touch"&&(!drag||drag.m==="xh"))mx=null;
   if(e.pointerType==="touch"&&e.type==="pointerup"){const n=Date.now();if(n-lt.t<320&&Math.hypot(q.x-lt.x,q.y-lt.y)<24){lt.t=0;dbl(e)}else lt={t:n,x:q.x,y:q.y}}
   if(drag&&drag.m==="pinch"){if(ptrs.size<2)drag=null;return}
   if(drag&&drag.m==="draw"&&cur&&Math.hypot(q.x-cur.down.x,q.y-cur.down.y)>8){cur.pts[1]=snap(q);fin()}
@@ -710,6 +714,8 @@ const dbl=e=>{const q=xy(e);
   const o=!hide&&q.y<PH&&[...D].reverse().find(o=>hit(o,q.x,q.y));
   if(o){sel=o;openSD(o);inv();return}
   indOn=!indOn;store.set("indOn",indOn);inv()};cv.addEventListener("dblclick",dbl);
+cv.addEventListener("touchend",e=>e.preventDefault(),{passive:false});cv.addEventListener("contextmenu",e=>e.preventDefault());
+addEventListener("gesturestart",e=>e.preventDefault());
 cv.addEventListener("wheel",e=>{e.preventDefault();const q=xy(e);
   if(q.x>PW())scaleY(Math.exp(e.deltaY*.001));else if(e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))V.r+=(e.deltaX||e.deltaY)/V.bw;else zoom(q.x,Math.exp(-e.deltaY*.0015));inv()},{passive:false});
 addEventListener("keydown",e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||(e.target.closest&&e.target.closest("dialog")))return;
