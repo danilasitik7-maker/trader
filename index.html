@@ -283,10 +283,54 @@ const HOSTS=["https://data-api.binance.vision/api/v3","https://api.binance.com/a
 let hostI=0;
 async function J(p){let e;for(let q=0;q<HOSTS.length;q++){const hi=(hostI+q)%HOSTS.length,h=HOSTS[hi];try{const c=new AbortController,t=setTimeout(()=>c.abort(),7000);const r=await fetch(h+p,{signal:c.signal});clearTimeout(t);if(r.ok){hostI=hi;return await r.json()}e=new Error("HTTP "+r.status)}catch(x){e=x}}throw e}
 const parse=k=>({time:Math.floor(k[0]/1000),open:+k[1],high:+k[2],low:+k[3],close:+k[4],volume:+k[5]||0});
-function agg(l){if(!TFS[tf].a)return l.slice();const o=[],s=TFS[tf].k;let c=null;for(const k of l){const t=Math.floor(k.time/s)*s;if(!c||c.time!==t){c={...k,time:t};o.push(c)}else{c.high=Math.max(c.high,k.high);c.low=Math.min(c.low,k.low);c.close=k.close;c.volume+=k.volume}}return o}
+function agg(l){if(!TFS[tf].a&&!(tf==="3m"&&pv(sym).ex==="POLONIEX"))return l.slice();const o=[],s=TFS[tf].k;let c=null;for(const k of l){const t=Math.floor(k.time/s)*s;if(!c||c.time!==t){c={...k,time:t};o.push(c)}else{c.high=Math.max(c.high,k.high);c.low=Math.min(c.low,k.low);c.close=k.close;c.volume+=k.volume}}return o}
+/* ---------- биржи: KuCoin / Bybit / Poloniex (формат "БИРЖА:ТИКЕР", без префикса = Binance) ---------- */
+const PQS=/^(.+?)(USDT|USDC|BTC|ETH)$/,psp=(x,sep)=>{const m=x.match(PQS);return m?m[1]+sep+m[2]:x};
+const pv=x=>{const m=String(x).match(/^([A-Z]+):(.+)$/);return m&&PVD[m[1]]?{ex:m[1],s:m[2]}:{ex:"BINANCE",s:String(x)}};
+const PG=()=>pv(sym).ex==="BINANCE"?1000:1;
+async function FJ(u){const c=new AbortController,t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw new Error("HTTP "+r.status);return await r.json()}finally{clearTimeout(t)}}
+function win(o,pg,st){const n=o.n||pg;let e=o.end,a=o.start;if(o.n||(e==null&&a==null)){e=Date.now()+st;a=e-n*st}else if(a==null)a=e-n*st;else if(e==null)e=a+n*st;return{a,e,n}}
+const BYC={};
+const PVD={
+ BINANCE:{},
+ KUCOIN:{iv:{"1m":["1min",60],"3m":["3min",180],"15m":["15min",900],"1h":["1hour",3600],"1d":["1day",86400],"1M":["1month",2592000]},
+  async kl(x,b,o){const[i,sec]=this.iv[b],w=win(o,1500,sec*1000);
+   const d=await FJ(`https://api.kucoin.com/api/v1/market/candles?type=${i}&symbol=${psp(x,"-")}&startAt=${Math.floor(w.a/1000)}&endAt=${Math.floor(w.e/1000)}`);
+   if(d.code!=="200000")throw new Error(d.msg||"KuCoin");return d.data.map(r=>[+r[0]*1000,r[1],r[3],r[4],r[2],r[5]]).reverse()},
+  async tk(x){const d=await FJ("https://api.kucoin.com/api/v1/market/stats?symbol="+psp(x,"-"));if(!d.data||d.data.last==null)throw 0;return{p:+d.data.last,c:+d.data.changeRate*100}}},
+ BYBIT:{iv:{"1m":["1",60],"3m":["3",180],"15m":["15",900],"1h":["60",3600],"1d":["D",86400],"1M":["M",2592000]},
+  async kl(x,b,o){const[i,sec]=this.iv[b],w=win(o,1000,sec*1000);let er;
+   for(const c of BYC[x]?[BYC[x]]:["spot","linear"]){try{
+     const d=await FJ(`https://api.bybit.com/v5/market/kline?category=${c}&symbol=${x}&interval=${i}&start=${w.a}&end=${w.e}&limit=${w.n}`);
+     if(d.retCode===0&&d.result&&d.result.list&&d.result.list.length){BYC[x]=c;return d.result.list.map(r=>[+r[0],r[1],r[2],r[3],r[4],r[5]]).reverse()}
+     if(d.retCode===0&&BYC[x])return []}catch(e){er=e}}
+   if(BYC[x])return [];throw er||new Error("пара не найдена на Bybit")},
+  async tk(x){let er;for(const c of BYC[x]?[BYC[x]]:["spot","linear"]){try{const d=await FJ(`https://api.bybit.com/v5/market/tickers?category=${c}&symbol=${x}`),t=d.result&&d.result.list&&d.result.list[0];
+     if(t){BYC[x]=c;return{p:+t.lastPrice,c:+t.price24hPcnt*100}}}catch(e){er=e}}throw er||0}},
+ POLONIEX:{iv:{"1m":["MINUTE_1",60],"3m":["MINUTE_1",60],"15m":["MINUTE_15",900],"1h":["HOUR_1",3600],"1d":["DAY_1",86400],"1M":["MONTH_1",2592000]},
+  async kl(x,b,o){const[i,sec]=this.iv[b],w=win(o,500,sec*1000);
+   const d=await FJ(`https://api.poloniex.com/markets/${psp(x,"_")}/candles?interval=${i}&limit=${w.n}&startTime=${w.a}&endTime=${w.e}`);
+   if(!Array.isArray(d))throw new Error(d.message||"Poloniex");return d.map(r=>[+r[12],r[2],r[1],r[0],r[3],r[5]]).sort((m,n)=>m[0]-n[0])},
+  async tk(x){const d=await FJ(`https://api.poloniex.com/markets/${psp(x,"_")}/ticker24h`);return{p:+d.close,c:+d.dailyChange*100}}}
+};
+async function KL(b,o={}){const p=pv(sym);
+ if(p.ex==="BINANCE"){let q=`/klines?symbol=${p.s}&interval=${b}&limit=${o.n||1000}`;if(o.end!=null)q+=`&endTime=${o.end}`;if(o.start!=null)q+=`&startTime=${o.start}`;return J(q)}
+ let r=await PVD[p.ex].kl(p.s,b,o);
+ if(o.end!=null)r=r.filter(k=>k[0]<=o.end);if(o.start!=null)r=r.filter(k=>k[0]>=o.start);
+ if(!r.length&&o.end==null&&o.start==null&&!o.n)throw new Error("пустой ответ биржи "+p.ex);
+ return r}
+const TK=x=>{const p=pv(x);return PVD[p.ex].tk(p.s)};
+let pT=0;
+function poll(my){const o={onclose:null,dead:0,close(){o.dead=1;clearTimeout(pT)}};ws=o;
+ const stp=async()=>{if(o.dead||my!==gen)return;
+  try{if(!rp.on&&!document.hidden){const d=await KL(TFS[tf].b,{n:3});
+   if(!o.dead&&my===gen&&!rp.on&&d.length){for(const k of d){const c=parse(k),l=raw[raw.length-1];if(l&&l.time===c.time)raw[raw.length-1]=c;else if(!l||c.time>l.time)raw.push(c)}
+    const f=V.r>=bars.length-1.5;rebuild(0);if(f)V.r=Math.max(V.r,bars.length-1+RP)}}}catch(e){}
+  if(!o.dead)pT=setTimeout(stp,3000)};
+ pT=setTimeout(stp,3000)}
 async function load(){
   const my=++gen;noMore=0;loadingMore=0;if(rp.on)stopRp(0);if(ws){ws.onclose=null;ws.close()}msg="Загрузка "+sym+" "+tf+"…";raw=[];all=bars=[];inv();
-  try{const d=await J(`/klines?symbol=${sym}&interval=${TFS[tf].b}&limit=1000`);if(my!==gen)return;raw=d.map(parse);msg="";rebuild(1);connect(my,0)}
+  try{const d=await KL(TFS[tf].b);if(my!==gen)return;raw=d.map(parse);msg="";rebuild(1);connect(my,0)}
   catch(e){if(my===gen){msg="Нет данных: "+(e.message||e)+". Проверьте пару (BTCUSDT) и сеть/VPN.";inv()}}
 }
 let loadingMore=0,noMore=0;
@@ -294,10 +338,10 @@ async function loadMore(){
   if(loadingMore||noMore||!raw.length||!bars.length)return;
   const my=gen,myTf=tf;loadingMore=1;
   try{
-    const d=await J(`/klines?symbol=${sym}&interval=${TFS[tf].b}&limit=1000&endTime=${raw[0].time*1000-1}`);
+    const d=await KL(TFS[tf].b,{end:raw[0].time*1000-1});
     if(my!==gen||myTf!==tf){loadingMore=0;return}
     if(!d.length){noMore=1;return}
-    if(d.length<1000)noMore=1;
+    if(d.length<PG())noMore=1;
     const t0=bars[0].time,tl=bars[bars.length-1].time,full=bars===all||bars.length>=all.length;
     raw=d.map(parse).concat(raw);
     all=agg(raw);
@@ -309,6 +353,7 @@ async function loadMore(){
   loadingMore=0;inv();
 }
 function connect(my,h){
+  if(pv(sym).ex!=="BINANCE"){poll(my);return}
   ws=new WebSocket(WSS[h%WSS.length]+sym.toLowerCase()+"@kline_"+TFS[tf].b);let ok=0;ws.onopen=()=>ok=1;
   ws.onmessage=m=>{if(my!==gen||rp.on)return;const k=JSON.parse(m.data).k,c=parse([k.t,k.o,k.h,k.l,k.c,k.v]),l=raw[raw.length-1];
     if(l&&l.time===c.time)raw[raw.length-1]=c;else raw.push(c);const f=V.r>=bars.length-1.5;rebuild(0);if(f)V.r=Math.max(V.r,bars.length-1+RP)};
@@ -386,7 +431,7 @@ function shMenu(id){if(String(id)!==curSheet)switchSheet(id);shMenuClose();const
  document.body.append(m);const r=t.getBoundingClientRect();m.style.top=(r.bottom+6)+"px";m.style.left=Math.max(6,Math.min(innerWidth-m.offsetWidth-6,r.left))+"px";
  setTimeout(()=>document.addEventListener("pointerdown",shMenuOut,true),0)}
 function renderTabs(){const box=$("shs");if(!box)return;box.innerHTML="";const l=shList();if(!l.some(x=>String(x.id)===curSheet))curSheet=String(l[0].id);
- const q=(sym.match(QS)||[""])[0],lb=document.createElement("span");lb.className="shc";lb.innerHTML=sym.slice(0,sym.length-q.length)+(q?"<small>/"+q+"</small>":"");lb.title="Идеи для этой монеты";box.append(lb);
+ const q=(sym.match(QS)||[""])[0],lb=document.createElement("span");lb.className="shc";lb.innerHTML=pv(sym).s.slice(0,pv(sym).s.length-q.length)+(q?"<small>/"+q+"</small>":"")+(pv(sym).ex!=="BINANCE"?"<small> · "+pv(sym).ex+"</small>":"");lb.title="Идеи для этой монеты";box.append(lb);
  let act=null;l.forEach(x=>{const id=String(x.id),t=document.createElement("div");t.className="sh"+(id===curSheet?" on":"");t.dataset.id=id;
   const n=document.createElement("span");n.className="n";n.textContent=x.n||"Идея";t.append(n);
   if(id===curSheet){const mm=document.createElement("button");mm.className="mm";mm.type="button";mm.textContent="⋯";mm.title="Действия";mm.onclick=e=>{e.stopPropagation();shMenu(id)};t.append(mm);act=t}
@@ -739,16 +784,15 @@ async function rpSwitchTf(k){
   if(ws){ws.onclose=null;ws.close();ws=null}
   msg="Загрузка "+sym+" "+tf+"…";inv();
   try{
-    const q=`/klines?symbol=${sym}&interval=${TFS[tf].b}&limit=1000`;
-    let r;
+        let r;
     if(endT!=null){ /* 2 параллельных запроса: история до точки Replay и «будущее» после неё */
-      const [past,fut]=await Promise.all([J(q+`&endTime=${endT*1000-1}`),J(q+`&startTime=${endT*1000}`)]);
+      const [past,fut]=await Promise.all([KL(TFS[tf].b,{end:endT*1000-1}),KL(TFS[tf].b,{start:endT*1000})]);
       if(my!==gen)return;
       r=past.map(parse).concat(fut.map(parse));
-      if(past.length<1000)noMore=1;
+      if(past.length<PG())noMore=1;
     }else{
-      const d=await J(q);if(my!==gen)return;
-      r=d.map(parse);if(d.length<1000)noMore=1;
+      const d=await KL(TFS[tf].b);if(my!==gen)return;
+      r=d.map(parse);if(d.length<PG())noMore=1;
     }
     raw=r;all=agg(raw);msg="";
     if(endT==null){bars=all;rp.n=all.length}
@@ -792,7 +836,7 @@ function renderFavs(){
   const on=favs.includes(sym),L=$("wlL"),top=L.scrollTop;$("star").textContent=on?"★":"☆";$("star").classList.toggle("fav",on);L.innerHTML="";
   if(!favs.length)L.innerHTML='<div id="wlE">Список пуст.<br>Нажмите ☆ рядом с названием пары или добавьте пару внизу.</div>';
   favs.forEach((s,i)=>{const q=(s.match(QS)||[""])[0],it=document.createElement("div");it.className="wi"+(s===sym?" on":"");it.dataset.s=s;
-    it.innerHTML=`<span class="gh" title="Перетащить">⋮⋮</span><span class="s">${s.slice(0,s.length-q.length)}<small>${q?"/"+q:""}</small></span><span class="pc"><b class="p">—</b><span class="c"></span></span><span class="x" title="Убрать">✕</span>`;
+    it.innerHTML=`<span class="gh" title="Перетащить">⋮⋮</span><span class="s">${pv(s).s.slice(0,pv(s).s.length-q.length)}<small>${q?"/"+q:""}${pv(s).ex!=="BINANCE"?" · "+pv(s).ex.slice(0,3):""}</small></span><span class="pc"><b class="p">—</b><span class="c"></span></span><span class="x" title="Убрать">✕</span>`;
     it.onclick=e=>{if(e.target.closest(".gh,.x"))return;setSym(s);if(innerWidth<=760)setWl(0)};
     it.querySelector(".x").onclick=()=>{favs.splice(favs.indexOf(s),1);store.set("favs",favs);renderFavs()};
     it.querySelector(".gh").onpointerdown=e=>wlDrag(e,i);L.append(it)});
@@ -802,9 +846,9 @@ function wlUpd(){document.querySelectorAll("#wlL .wi").forEach(it=>{const d=wlDa
   p.textContent=wlFmt(d.p);c.textContent=(d.c>=0?"+":"")+d.c.toFixed(2)+"%";c.style.color=d.c>=0?ST.up:ST.dn})}
 async function wlPoll(){
   if(wlBusy||!wlOpen||document.hidden||!favs.length)return;wlBusy=1;
-  try{const set=t=>{wlData[t.symbol]={p:+t.lastPrice,c:+t.priceChangePercent}};
-    try{(await J("/ticker/24hr?symbols="+encodeURIComponent(JSON.stringify(favs)))).forEach(set)}
-    catch(e){if(!/HTTP 4/.test(e&&e.message))throw e;await Promise.all(favs.map(async s=>{try{set(await J("/ticker/24hr?symbol="+s))}catch{wlData[s]={err:1}}}))}
+  try{const bn=favs.filter(s=>pv(s).ex==="BINANCE"),ot=favs.filter(s=>pv(s).ex!=="BINANCE");ot.forEach(async s=>{try{wlData[s]=await TK(s)}catch(e){wlData[s]={err:1}}wlUpd()});const set=t=>{wlData[t.symbol]={p:+t.lastPrice,c:+t.priceChangePercent}};
+    if(bn.length)try{(await J("/ticker/24hr?symbols="+encodeURIComponent(JSON.stringify(bn)))).forEach(set)}
+    catch(e){if(!/HTTP 4/.test(e&&e.message))throw e;await Promise.all(bn.map(async s=>{try{set(await J("/ticker/24hr?symbol="+s))}catch{wlData[s]={err:1}}}))}
   }catch{}finally{wlBusy=0}wlUpd()}
 function setWl(v){wlOpen=!!v;store.set("wl",wlOpen);$("wl").hidden=!wlOpen;$("wlB").classList.toggle("on",wlOpen);if(wlOpen)wlPoll()}
 function wlDrag(e,i){e.preventDefault();const items=[...$("wlL").children];let to=i;items[i].classList.add("drg");
@@ -818,7 +862,10 @@ setInterval(wlPoll,5000);document.addEventListener("visibilitychange",()=>{if(!d
 function setSym(s){s=s.trim().toUpperCase();if(!s)return;try{saveD()}catch{}sym=s;$("sym").value=s;store.set("sym",s);curSheet=actOf(sym);D=loadD();sel=null;cur=null;hReset();renderTabs();renderFavs();load()}
 $("sym").onchange=()=>setSym($("sym").value);$("sym").onfocus=()=>$("sym").select();
 $("star").onclick=()=>{const i=favs.indexOf(sym);i<0?favs.push(sym):favs.splice(i,1);store.set("favs",favs);renderFavs();wlPoll()};
-J("/exchangeInfo?permissions=SPOT").then(d=>{$("syms").innerHTML=d.symbols.filter(s=>s.status==="TRADING"&&s.quoteAsset==="USDT").map(s=>`<option value="${s.symbol}">`).join("")}).catch(()=>{});
+const XTR=["KUCOIN:HYPEUSDT", "POLONIEX:XMRUSDT", "BYBIT:CCUSDT", "BYBIT:XAUUSDT"];
+const xo=XTR.map(v=>`<option value="${v}">`).join("");$("syms").innerHTML=xo;
+if(!store.get("favx1",0)){XTR.forEach(v=>{if(!favs.includes(v))favs.push(v)});store.set("favs",favs);store.set("favx1",1);if(typeof renderFavs==="function")renderFavs()}
+J("/exchangeInfo?permissions=SPOT").then(d=>{$("syms").innerHTML=xo+d.symbols.filter(s=>s.status==="TRADING"&&s.quoteAsset==="USDT").map(s=>`<option value="${s.symbol}">`).join("")}).catch(()=>{});
 /* ---------- окно настроек MACDL_LB ---------- */
 const dlg=$("dlg");let dr;
 const gp=(o,p)=>p.split(".").reduce((a,k)=>a[k],o),sp=(o,p,v)=>{const k=p.split(".");const l=k.pop();gp(o,k.join(".")||".")[l]=v};
